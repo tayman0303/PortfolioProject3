@@ -4,7 +4,7 @@ let citrus;
 let neon;
 let currentPhoto = "aqua";
 
-let aquaText = "Frutiger Aero: This project shows off a collage in the style of frutiger aero. This is going to be animated and displayed in my senior show!";
+let aquaText = "Frutiger Aero: This project shows off a collage in the style of Frutiger aero. This is going to be animated and displayed in my senior show!";
 let citrusText = "Frutiger DORFic: a very tangerine style of Frutiger, it's very orange and bubbly. This style will also be used in my senior show.";
 let neonText = "Frutiger Metro: it has the same style as those music videos in Just Dance with very neon colors and also having a cutout of someone in a pose that resembles a dance.";
 let bubbleXs = [];
@@ -15,17 +15,11 @@ let bubbleSizes = [];
 async function setup() {
   canvas = createCanvas(640, 480);
   canvas.parent("sketch-holder");
-  frameRate(60);
   wallpaper = await loadImage("./assets/xp-desktop.jpg");
   aqua = await loadImage("./assets/aero-hero.jpg");
   citrus = await loadImage("./assets/citrus.jpg");
   neon = await loadImage("./assets/neon-dj.jpg");
 
-  for (let i = 0; i < 25; i++) {
-    bubbleXs[i] = random(640);
-    bubbleYs[i] = random(480);
-    bubbleSizes[i] = random(15, 50);
-  }
 }
 
 function draw() {
@@ -33,6 +27,12 @@ function draw() {
   photo();
   description();
   bubbles();
+
+  for (let i = 0; i < 25; i++) {
+    bubbleXs[i] = random(640);
+    bubbleYs[i] = random(480);
+    bubbleSizes[i] = random(15, 50);
+  }
 }
 
 function photo() {
