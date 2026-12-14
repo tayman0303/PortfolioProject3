@@ -5,7 +5,7 @@ let neon;
 let currentPhoto = "aqua";
 
 let aquaText = "Frutiger Aero: This project shows off a collage in the style of frutiger aero. This is going to be animated and displayed in my senior show!";
-let metroText = "Frutiger DORFic: a very tangerine style of Frutiger, it's very orange and bubbly. This style will also be used in my senior show.";
+let citrusText = "Frutiger DORFic: a very tangerine style of Frutiger, it's very orange and bubbly. This style will also be used in my senior show.";
 let neonText = "Frutiger Metro: it has the same style as those music videos in Just Dance with very neon colors and also having a cutout of someone in a pose that resembles a dance.";
 let bubbleXs = [];
 let bubbleYs = [];
@@ -58,7 +58,7 @@ function description() {
     text(citrusText, 6, 265, 85, 175);
   }
   if (currentPhoto == "neon") {
-    text(metroText, 6, 265, 85, 175);
+    text(neonText, 6, 265, 85, 175);
   }
 }
 
