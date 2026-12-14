@@ -15,11 +15,17 @@ let bubbleSizes = [];
 async function setup() {
   canvas = createCanvas(640, 480);
   canvas.parent("sketch-holder");
+  frameRate(60);
   wallpaper = await loadImage("./assets/xp-desktop.jpg");
   aqua = await loadImage("./assets/aero-hero.jpg");
   citrus = await loadImage("./assets/citrus.jpg");
   neon = await loadImage("./assets/neon-dj.jpg");
 
+  for (let i = 0; i < 25; i++) {
+    bubbleXs[i] = random(640);
+    bubbleYs[i] = random(480);
+    bubbleSizes[i] = random(15, 50);
+  }
 }
 
 function draw() {
@@ -28,11 +34,7 @@ function draw() {
   description();
   bubbles();
 
-  for (let i = 0; i < 25; i++) {
-    bubbleXs[i] = random(640);
-    bubbleYs[i] = random(480);
-    bubbleSizes[i] = random(15, 50);
-  }
+  
 }
 
 function photo() {
