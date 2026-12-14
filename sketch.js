@@ -21,6 +21,7 @@ async function setup() {
   citrus = await loadImage("./assets/citrus.jpg");
   neon = await loadImage("./assets/neon-dj.jpg");
 
+  //creates 25 bubbles on screen at all times
   for (let i = 0; i < 25; i++) {
     bubbleXs[i] = random(640);
     bubbleYs[i] = random(480);
@@ -37,6 +38,7 @@ function draw() {
   
 }
 
+//places the images
 function photo() {
   if (currentPhoto == "aqua") {
     image(aqua, 283, 131, 341, 232);
@@ -49,6 +51,7 @@ function photo() {
   }
 }
 
+//image description text
 function description() {
   noStroke();
   fill(0);
@@ -64,9 +67,10 @@ function description() {
   }
 }
 
+//array and 4loop for bubbles
 function bubbles() {
   for (let i = 0; i < 25; i++) {
-    bubbleDraw(i);
+    bubbleDraw(bubbleXs[i], bubbleYs[i], bubbleSizes[i]);
 
     bubbleYs[i] = bubbleYs[i] - 1;
     if (bubbleYs[i] < 0) {
@@ -75,6 +79,7 @@ function bubbles() {
   }
 }
 
+//flips through the images
 function mousePressed() {
   if (mouseX > 283 && mouseX < 624) {
     if (mouseY > 131 && mouseY < 363) {
@@ -89,15 +94,14 @@ function mousePressed() {
   }
 }
 
-function bubbleDraw(i){
-   beginShape();
-    stroke(255);
-    strokeWeight(1);
-    fill(255, 255, 255, 40);
-    circle(bubbleXs[i], bubbleYs[i], bubbleSizes[i]);
+//draws the bubbles themselves
+function bubbleDraw(x,y, size) {
+  stroke(255);
+  strokeWeight(1);
+  fill(255, 255, 255, 40);
+  circle(x, y, size);
 
-    noStroke();
-    fill(255);   
-    ellipse(bubbleXs[i] - 5, bubbleYs[i] - 5, 8, 4);
-    endShape();
+  noStroke();
+  fill(255);
+  ellipse(x-5, y-5, 8, 4);
 }
